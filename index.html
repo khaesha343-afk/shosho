@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ليكي انتي ❤️</title>
+<style>
+body { background:#ffe6e6; text-align:center; font-family:Arial; margin:0; overflow-x:hidden; }
+.card { background:white; width:90%; max-width:420px; margin:30px auto; padding:25px; border-radius:20px; box-shadow:0 5px 15px rgba(0,0,0,0.1); position:relative; z-index:2; }
+h1 { color:#e91e63; }
+p { font-size:19px; line-height:1.8; color:#333; }
+button { background:#e91e63; color:white; border:none; padding:12px 25px; border-radius:20px; font-size:18px; margin:10px; cursor:pointer; }
+#noBtn { background:#999; position:relative; }
+.myPhoto { width:100%; border-radius:15px; margin-bottom:10px; }
+.small { font-size:16px; color:#888; }
+.photoText { font-size:20px; color:#e91e63; font-weight:bold; }
+.heart { position:fixed; top:-20px; font-size:22px; animation: fall linear infinite; z-index:1; pointer-events:none; }
+@keyframes fall { to { transform: translateY(110vh); } }
+</style>
+</head>
+<body>
+
+<audio id="mySong" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="page1">
+<h1>فيه حد جميل هنا؟ ❤️</h1>
+<p>اه غوغو🦍</p>
+<button onclick="startMusic(); go('page1','page2')">دوسي يا وزتي</button>
+</div>
+
+<div class="card" id="page2" style="display:none">
+<h1>بحبك عشان...</h1>
+<p>فكرت كتيييير وملقتش اجابه توصف انا بحبك لي<br>( عملالي سحر باين 🌚 )</p>
+<button onclick="go('page2','page3')">شوفي بعيوني</button>
+</div>
+
+<div class="card" id="page3" style="display:none">
+<h1>كل صورة ليكي أحلى من اللي قبلها</h1>
+<p id="photoText" class="photoText">مش بعيوني بس بحبها عشان حاسك كنتي مبسوطه اوي ❤️</p>
+<img id="photo" class="myPhoto" src="pic1.jpg">
+<p id="caption" class="small">1 / 7</p>
+<button onclick="nextPhoto()">اللي بعدها ➡️</button>
+<button onclick="go('page3','page4')" id="lastBtn" style="display:none">كملي للسؤال</button>
+</div>
+
+<div class="card" id="page4" style="display:none">
+<h1>سؤال مهم أوي...</h1>
+<p>هتفضلي معايا على طول؟</p>
+<button onclick="yes()">أيوه طبعاً ❤️</button>
+<button id="noBtn" onmouseover="runAway()" ontouchstart="runAway()" onclick="runAway()">لأ</button>
+<p id="result"></p>
+</div>
+
+<script>
+let photos = ["pic1.jpg","pic2.jpg","pic3.jpg","pic4.jpg","pic5.jpg","pic6.jpg","pic7.jpg"];
+
+let captions = [
+  "مش بعيوني بس بحبها عشان حاسك كنتي مبسوطه اوي ❤️",
+  "كل صوره بتبقي لوحدك بدايق اني مكنتش فيها 🥺",
+  "هنا بعيوني كنتي اجمل واحده فالدنيا ❤️",
+  "أحلى صورة لينا🔪",
+  "عريس الجنه والحونشايه",
+  "هبقالك خازوق طول حياتك يغوغو🌚",
+  "امممممووووووواه 😘 💋 😚 😗 🌚"
+];
+
+let index = 0;
+
+function startMusic(){
+  document.getElementById('mySong').play();
+}
+function go(from,to){
+  document.getElementById(from).style.display='none';
+  document.getElementById(to).style.display='block';
+}
+function nextPhoto(){
+  index++;
+  if(index < photos.length){
+    document.getElementById('photo').src = photos[index];
+    document.getElementById('photoText').innerHTML = captions[index];
+    document.getElementById('caption').innerHTML = (index+1) + " / 7";
+  }
+  if(index == photos.length - 1){
+    document.getElementById('lastBtn').style.display='inline-block';
+  }
+}
+function yes(){ 
+  document.getElementById('result').innerHTML='كنت عارف انك هتقولي أيوه ❤️❤️<br>بحبك يا غوغو قد الجحش';
+  for(let i=0;i<20;i++){ createHeart(); }
+}
+function runAway(){
+  var btn = document.getElementById('noBtn');
+  btn.style.left = (Math.random()*60 - 30) + 'px';
+  btn.style.top = (Math.random()*30 - 15) + 'px';
+}
+
+function createHeart(){
+  let h = document.createElement('div');
+  h.className = 'heart';
+  h.innerHTML = '❤️';
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.animationDuration = (Math.random()*2 + 2) + 's';
+  document.body.appendChild(h);
+  setTimeout(()=>{ h.remove(); }, 4000);
+}
+setInterval(createHeart, 800);
+</script>
+</body>
+</html>
